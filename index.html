@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delícia Gourmet - Cardápio Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .logo {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        /* Botões de Categorias */
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .category-btn {
+            background: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #667eea;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: #667eea;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Grid de Produtos */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        /* Cards de Produtos */
+        .menu-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            animation: popIn 0.5s ease-out;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.3);
+        }
+
+        .item-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            color: white;
+        }
+
+        .item-content {
+            padding: 20px;
+        }
+
+        .item-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .item-description {
+            color: #666;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-price {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .add-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .add-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Título de Seção */
+        .section-title {
+            text-align: center;
+            color: white;
+            font-size: 2em;
+            margin: 50px 0 40px;
+            position: relative;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: white;
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            color: white;
+            padding: 30px;
+            margin-top: 50px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .categories {
+                gap: 10px;
+            }
+
+            .category-btn {
+                font-size: 0.9em;
+                padding: 10px 20px;
+            }
+        }
+
+        /* Animação suave de entrada */
+        .hidden {
+            display: none;
+        }
+
+        .show {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Botões Sociais Flutuantes */
+        .social-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            flex-direction: column-reverse;
+            z-index: 1000;
+        }
+
+        .social-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            animation: bounce 2s infinite;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .instagram-btn {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        .instagram-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(224, 144, 51, 0.4);
+        }
+
+        .facebook-btn {
+            background: #1877F2;
+        }
+
+        .facebook-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(24, 119, 242, 0.4);
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .social-btn-label {
+            position: absolute;
+            right: 75px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .social-btn:hover + .social-btn-label {
+            opacity: 1;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .social-buttons {
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .social-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">🍽️</div>
+            <h1>Delícia Gourmet</h1>
+            <p>Cardápio Digital - Sabor e Qualidade</p>
+        </header>
+
+        <!-- Filtro de Categorias -->
+        <div class="categories">
+            <button class="category-btn active" onclick="filterCategory('all')">Todos</button>
+            <button class="category-btn" onclick="filterCategory('entrada')">Entradas</button>
+            <button class="category-btn" onclick="filterCategory('principal')">Pratos Principais</button>
+            <button class="category-btn" onclick="filterCategory('bebida')">Bebidas</button>
+            <button class="category-btn" onclick="filterCategory('sobremesa')">Sobremesas</button>
+        </div>
+
+        <!-- Entradas -->
+        <h2 class="section-title">Entradas Deliciosas</h2>
+        <div class="menu-grid">
+            <div class="menu-item" data-category="entrada">
+                <div class="item-image">🥗</div>
+                <div class="item-content">
+                    <div class="item-name">Salada Caprese</div>
+                    <div class="item-description">Tomate fresco, mozzarela de buffalo, manjericão e azeite extra virgem</div>
+                    <div class="item-footer">
+                        <span class="item-price">R$ 28,90</span>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="entrada">
+                <div class="item-image">🍄</div>
+                <div class="item-content">
+                    <div class="item-name">Cogumelos Salteados</div>
+                    <div class="item-description">Cogumelos frescos com alho, salsa e manteiga temperada</div>
+                    <div class="item-footer">
+                        <span class="item-price">R$ 25,50</span>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="entrada">
+                <div class="item-image">🥟</div>
+                <div class="item-content">
+                    <div class="item-name">Pastéis Assados</div>
+                    <div class="item-description">6 pastéis crocantes com recheio de carne e cebola</div>
+                    <div class="item-footer">
+                        <span class="item-price">R$ 22,00</span>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pratos Principais -->
+        <h2 class="section-title">Pratos Principais</h2>
+        <div class="menu-grid">
+            <div class="menu-item" data-category="principal">
+                <div class="item-image">🥩</div>
+                <div class="item-content">
+                    <div class="item-name">Filé Mignon Suculento</div>
+                    <div class="item-description">200g de filé mignon com molho madeira e batata rústica</div>
+                    <div class="item-footer">
+                        <span class="item-price">R$ 65,90</span>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="principal">
+                <div class="item-image">🐟</div>
+                <div class="item-content">
+                    <div class="item-name">Salmão Grelhado</div>
+                    <div class="item-description">Salmão fresco com limão, ervas aromáticas e legumes</div>
+                    <div class="item-footer">
+                        <span class="item-price">R$ 58,50</span>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="principal">
+                <div class="item-image">🍗</div>
+                <div class="item-content">
+                    <div class="item-name">Frango à Parmegiana</div>
+                    <div class="item-description">Peito de frango empanado com queijo derretido e molho tomate</div>
+                    <div class="item-footer">
+                        <span class="item-price">R$ 42,90</span>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="principal">
+                <div class="item-image">🍝</div>
+                <div class="item-content">
+                    <div class="item-name">Tagliatelle à Carbonara</div>
+                    <div class="item-description">Massa fresca com pancetta, ovos e queijo parmesão</div>
+                    <div class="item-footer">
+                        <span class="item-price">R$ 45,00</span>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bebidas -->
+        <h2 class="section-title">Bebidas Refrescantes</h2>
+        <div class="menu-grid">
+            <div class="menu-item" data-category="bebida">
+                <div class="item-image">🍹</div>
+                <div class="item-content">
+                    <div class="item-name">Suco Natural Detox</div>
+                    <div class="item-description">Suco de maçã, beterraba, gengibre e hortelã</div>
+                    <div class="item-footer">
+                        <span class="item-price">R$ 14,90</span>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="bebida">
+                <div class="item-image">🍷</div>
+                <div class="item-content">
+                    <div class="item-name">Vinho Tinto Seleção</div>
+                    <div class="item-description">Vinho tinto premium, corpo encorpado e sabor marcante</div>
+                    <div class="item-footer">
+                        <span class="item-price">R$ 89,00</span>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="bebida">
+                <div class="item-image">🍺</div>
+                <div class="item-content">
+                    <div class="item-name">Cerveja Artesanal</div>
+                    <div class="item-description">Chopp gelado da casa, refrescante e cremoso</div>
+                    <div class="item-footer">
+                        <span class="item-price">R$ 16,00</span>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="bebida">
+                <div class="item-image">☕</div>
+                <div class="item-content">
+                    <div class="item-name">Café Espresso Premium</div>
+                    <div class="item-description">Café expresso com grãos especiais e aroma intenso</div>
+                    <div class="item-footer">
+                        <span class="item-price">R$ 8,50</span>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sobremesas -->
+        <h2 class="section-title">Sobremesas Irresistíveis</h2>
+        <div class="menu-grid">
+            <div class="menu-item" data-category="sobremesa">
+                <div class="item-image">🍰</div>
+                <div class="item-content">
+                    <div class="item-name">Bolo de Chocolate</div>
+                    <div class="item-description">Bolo delicioso de chocolate belga com calda de morango</div>
+                    <div class="item-footer">
+                        <span class="item-price">R$ 18,90</span>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="sobremesa">
+                <div class="item-image">🍮</div>
+                <div class="item-content">
+                    <div class="item-name">Pudim de Leite Condensado</div>
+                    <div class="item-description">Pudim cremoso com calda de caramelo caseira</div>
+                    <div class="item-footer">
+                        <span class="item-price">R$ 15,50</span>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="sobremesa">
+                <div class="item-image">🍦</div>
+                <div class="item-content">
+                    <div class="item-name">Sorvete Artesanal</div>
+                    <div class="item-description">Várias sabores: Pistache, Frutas Vermelhas e Chocolate</div>
+                    <div class="item-footer">
+                        <span class="item-price">R$ 12,00</span>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item" data-category="sobremesa">
+                <div class="item-image">🍪</div>
+                <div class="item-content">
+                    <div class="item-name">Cookies Artesanais</div>
+                    <div class="item-description">Biscoitos crocantes com gotas de chocolate belga</div>
+                    <div class="item-footer">
+                        <span class="item-price">R$ 9,90</span>
+                        <button class="add-btn">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>📍 Rua das Delícias, 123 - Centro</p>
+            <p>📞 (11) 3456-7890 | 📧 contato@deliciagourmet.com.br</p>
+            <p style="margin-top: 20px;">Horário: Seg-Sex 11h às 23h | Sábado 12h às 00h | Domingo 12h às 22h</p>
+            <p style="margin-top: 20px; opacity: 0.8;">© 2026 Delícia Gourmet - Todos os direitos reservados</p>
+        </footer>
+    </div>
+
+    <!-- Botões Sociais Flutuantes -->
+    <div class="social-buttons">
+        <a href="https://wa.me/5511934567890?text=Olá%20Delícia%20Gourmet!%20Gostaria%20de%20fazer%20um%20pedido." class="social-btn whatsapp-btn" target="_blank" title="Chame no WhatsApp">💬</a>
+        <a href="https://www.instagram.com/deliciagourmet" class="social-btn instagram-btn" target="_blank" title="Siga no Instagram">📷</a>
+        <a href="https://www.facebook.com/deliciagourmet" class="social-btn facebook-btn" target="_blank" title="Curta no Facebook">f</a>
+    </div>
+
+    <script>
+        function filterCategory(category) {
+            // Atualizar botões ativos
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Filtrar itens
+            const items = document.querySelectorAll('.menu-item');
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.classList.remove('hidden');
+                    item.classList.add('show');
+                } else {
+                    item.classList.add('hidden');
+                    item.classList.remove('show');
+                }
+            });
+        }
+
+        // Adicionar animação aos botões de adicionar
+        document.querySelectorAll('.add-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert('Produto adicionado ao carrinho!');
+            });
+        });
+    </script>
+</body>
+</html>
